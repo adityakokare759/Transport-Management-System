@@ -1,0 +1,280 @@
+/* RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* BODY */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: url('assets/AK_travel.png') center/cover no-repeat fixed;
+    color: #1e1e1e;
+    min-height: 100vh;
+}
+
+
+/* -------- MOVING TEXT (AK TRAVELS) -------- */
+.moving-text {
+    position: absolute;
+    bottom: -32px;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: #1a1a1a; /* dark and visible */
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    opacity: 0.85;
+}
+
+.moving-text::after {
+    content: attr(data-text);
+}
+
+.moving-text {
+    animation: slideText 18s linear infinite;
+}
+
+@keyframes slideText {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+/* ---------------- NAVBAR ---------------- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(88, 96, 188, 0.95);
+    backdrop-filter: blur(6px);
+    border-radius: 0 0 14px 14px;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+.nav-logo {
+    height: 42px;
+}
+
+.nav-title-group {
+    margin-left: 12px;
+}
+
+.nav-name {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.nav-title {
+    color: #e0e0e0;
+    font-size: 0.95rem;
+}
+
+/* NAV LINKS */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.4rem;
+}
+
+.nav-link {
+    color: #fff;
+    text-decoration: none;
+    padding: 0.55rem 1.1rem;
+    border-radius: 8px;
+    transition: background 0.25s, transform 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(255,255,255,0.18);
+    transform: translateY(-1px);
+}
+
+/* ---------------- MAIN ---------------- */
+main {
+    max-width: 1150px;
+    margin: 2.5rem auto;
+    padding: 1rem;
+}
+
+/* ---------------- SECTIONS ---------------- */
+.page-section {
+    background: rgba(255,255,255,0.95);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+.page-section h1 {
+    margin-bottom: 1.5rem;
+    color: #1a237e;
+}
+
+/* Dashboard special */
+#dashboard.page-section {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+}
+
+/* ---------------- DASHBOARD CARDS ---------------- */
+.dashboard-cards {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: linear-gradient(135deg, #ffffff, #f3f5ff);
+    border-radius: 16px;
+    padding: 2.2rem;
+    min-width: 200px;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-6px) scale(1.04);
+    box-shadow: 0 16px 36px rgba(26,35,126,0.35);
+}
+
+/* ---------------- FORMS ---------------- */
+.entity-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: #ffffff;
+    padding: 1.4rem;
+    border-radius: 12px;
+    margin-bottom: 1.8rem;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+.entity-form input,
+.entity-form select {
+    flex: 1 1 180px;
+    padding: 0.65rem 1rem;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 1px solid #c5cae9;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.entity-form input:focus,
+.entity-form select:focus {
+    border-color: #1a237e;
+    box-shadow: 0 0 0 2px rgba(26,35,126,0.15);
+}
+
+.entity-form button {
+    background: linear-gradient(135deg, #1a237e, #3949ab);
+    color: #fff;
+    border: none;
+    padding: 0.7rem 1.8rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.entity-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(26,35,126,0.35);
+}
+
+/* ---------------- TABLES ---------------- */
+.entity-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.entity-table th {
+    background: #e8eaf6;
+    color: #1a237e;
+    padding: 0.9rem 1rem;
+    font-weight: 700;
+}
+
+.entity-table td {
+    padding: 0.85rem 1rem;
+}
+
+.entity-table tr {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.entity-table tbody tr:hover {
+    background: #f3f5ff;
+}
+
+/* ---------------- ACTION BUTTONS ---------------- */
+.action-btn {
+    background: #fff;
+    color: #1a237e;
+    border: 1px solid #1a237e;
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.action-btn:hover {
+    background: #1a237e;
+    color: #fff;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 900px) {
+    .dashboard-cards {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+
+    .nav-links {
+        gap: 0.8rem;
+    }
+
+    .entity-form {
+        flex-direction: column;
+    }
+
+    .card {
+        font-size: 1.1rem;
+    }
+}
+
+/* INVALID INPUT */
+input:invalid,
+select:invalid {
+    border-color: #e53935;
+}
+
